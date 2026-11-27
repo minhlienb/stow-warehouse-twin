@@ -94,12 +94,15 @@ export function Rack() {
               key={z}
               position={[RACK.x, y - RACK.beam.height / 2, z]}
               castShadow
-              material={MATERIALS.rackBeam}
+              material={MATERIALS.rackFrame}
             >
               <boxGeometry args={[RACK.half * 2 + 0.12, RACK.beam.height, RACK.beam.flange]} />
             </mesh>
           ))}
-          <Pallet y={y} />
+          <mesh position={[RACK.x, y + RACK.shelf / 2, RACK.z]} castShadow receiveShadow material={MATERIALS.rackShelf}>
+            <boxGeometry args={[RACK.half * 2, RACK.shelf, RACK.depth * 2]} />
+          </mesh>
+          <Pallet y={y + RACK.shelf} />
         </group>
       ))}
     </group>

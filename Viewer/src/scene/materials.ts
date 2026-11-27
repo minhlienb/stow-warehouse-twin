@@ -8,7 +8,7 @@ function mat(color: string, roughness: number, metalness = 0) {
 export const MATERIALS = {
   steel: mat('#6f757d', 0.6, 0.35),
   rackFrame: mat('#3d4a57', 0.55, 0.4),
-  rackBeam: mat('#c1702b', 0.55, 0.25),
+  rackShelf: mat('#aeb6bf', 0.7, 0.25),
   wood: mat('#b48a57', 0.85),
   woodEdge: mat('#9a7444', 0.9),
   deck: mat('#c9ced4', 0.85),

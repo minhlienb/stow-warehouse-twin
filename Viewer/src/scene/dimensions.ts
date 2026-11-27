@@ -8,6 +8,7 @@ export const RACK = {
   postHeight: 2.04,
   post: 0.07,
   beam: { height: 0.11, flange: 0.05 },
+  shelf: 0.025,
   brace: 0.03,
   braceLevels: [0.2, 0.75, 1.3, 1.9],
 };
