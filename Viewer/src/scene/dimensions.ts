@@ -1,12 +1,20 @@
 export const DECK = { x: -0.5, z: 0.55, width: 5.4, depth: 1, height: 0.06 };
 
-export const RACK = { x: 1.2, z: -0.85, half: 1.12, depth: 0.32, postHeight: 2.04 };
+export const RACK = {
+  x: 1.2,
+  z: -0.85,
+  half: 1.12,
+  depth: 0.32,
+  postHeight: 2.04,
+  post: 0.07,
+  beam: { height: 0.11, flange: 0.05 },
+  brace: 0.03,
+  braceLevels: [0.2, 0.75, 1.3, 1.9],
+};
 
 export const TIERS = [0.55, 1.17, 1.79];
 
 export const PALLET = { width: 0.66, depth: 0.54, board: 0.07, top: 0.03 };
-
-export const SHELF = { width: 0.92, depth: 0.62, thickness: 0.025 };
 
 export const ARM = {
   x: 1.2,

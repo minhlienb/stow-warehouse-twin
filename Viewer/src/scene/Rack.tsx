@@ -1,43 +1,84 @@
 import { MATERIALS } from './materials';
-import { PALLET, RACK, SHELF, TIERS } from './dimensions';
+import { PALLET, RACK, TIERS } from './dimensions';
 
-/** One pallet resting on a rack tier. */
+type Point = [number, number];
+
+/** One bar between two points in the rack's side plane, angled to fit. */
+function Strut({ x, from, to, size }: { x: number; from: Point; to: Point; size: number }) {
+  const dy = to[0] - from[0];
+  const dz = to[1] - from[1];
+  return (
+    <mesh
+      position={[x, (from[0] + to[0]) / 2, (from[1] + to[1]) / 2]}
+      rotation={[Math.atan2(-dy, dz), 0, 0]}
+      castShadow
+      material={MATERIALS.rackFrame}
+    >
+      <boxGeometry args={[size, size, Math.hypot(dy, dz)]} />
+    </mesh>
+  );
+}
+
+/** One pallet sitting on the beam pair of a tier. */
 function Pallet({ y }: { y: number }) {
   return (
-    <group position={[RACK.x, y - 0.08, RACK.z]}>
-      <mesh castShadow receiveShadow material={MATERIALS.wood}>
+    <group position={[RACK.x, y, RACK.z]}>
+      <mesh position={[0, PALLET.board / 2, 0]} castShadow receiveShadow material={MATERIALS.wood}>
         <boxGeometry args={[PALLET.width, PALLET.board, PALLET.depth]} />
       </mesh>
-      <mesh position={[0, 0.05, 0]} material={MATERIALS.woodEdge}>
+      <mesh position={[0, PALLET.board + PALLET.top / 2, 0]} material={MATERIALS.woodEdge}>
         <boxGeometry args={[PALLET.width, PALLET.top, PALLET.depth]} />
       </mesh>
     </group>
   );
 }
 
-/** Rack frame — four posts, a back beam and a shelf per tier, each carrying a pallet. */
+/** Pallet rack: braced upright frames, beam pairs per tier, pallets resting on the beams. */
 export function Rack() {
-  const posts = [RACK.x - RACK.half, RACK.x + RACK.half];
-  const depths = [RACK.z - RACK.depth, RACK.z + RACK.depth];
+  const sides = [RACK.x - RACK.half, RACK.x + RACK.half];
   const back = RACK.z - RACK.depth;
+  const front = RACK.z + RACK.depth;
 
   return (
     <group>
-      {posts.map((x) =>
-        depths.map((z) => (
-          <mesh key={`${x}-${z}`} position={[x, RACK.postHeight / 2, z]} castShadow material={MATERIALS.steel}>
-            <boxGeometry args={[0.07, RACK.postHeight, 0.07]} />
-          </mesh>
-        )),
-      )}
+      {sides.map((x) => (
+        <group key={x}>
+          {[back, front].map((z) => (
+            <mesh key={z} position={[x, RACK.postHeight / 2, z]} castShadow material={MATERIALS.rackFrame}>
+              <boxGeometry args={[RACK.post, RACK.postHeight, RACK.post]} />
+            </mesh>
+          ))}
+          {RACK.braceLevels.map((y) => (
+            <Strut key={`h-${y}`} x={x} from={[y, back]} to={[y, front]} size={RACK.brace} />
+          ))}
+          {RACK.braceLevels.slice(0, -1).map((y, index) => {
+            const next = RACK.braceLevels[index + 1];
+            const flip = index % 2 === 0;
+            return (
+              <Strut
+                key={`d-${y}`}
+                x={x}
+                from={[y, flip ? back : front]}
+                to={[next, flip ? front : back]}
+                size={RACK.brace}
+              />
+            );
+          })}
+        </group>
+      ))}
+
       {TIERS.map((y) => (
         <group key={y}>
-          <mesh position={[RACK.x, y - 0.115, RACK.z]} castShadow receiveShadow material={MATERIALS.shelf}>
-            <boxGeometry args={[SHELF.width, SHELF.thickness, SHELF.depth]} />
-          </mesh>
-          <mesh position={[RACK.x, y - 0.09, back]} castShadow material={MATERIALS.steel}>
-            <boxGeometry args={[RACK.half * 2, 0.05, 0.045]} />
-          </mesh>
+          {[back, front].map((z) => (
+            <mesh
+              key={z}
+              position={[RACK.x, y - RACK.beam.height / 2, z]}
+              castShadow
+              material={MATERIALS.rackBeam}
+            >
+              <boxGeometry args={[RACK.half * 2 + 0.12, RACK.beam.height, RACK.beam.flange]} />
+            </mesh>
+          ))}
           <Pallet y={y} />
         </group>
       ))}
