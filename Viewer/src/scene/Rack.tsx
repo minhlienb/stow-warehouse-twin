@@ -19,16 +19,36 @@ function Strut({ x, from, to, size }: { x: number; from: Point; to: Point; size:
   );
 }
 
-/** One pallet sitting on the beam pair of a tier. */
+/** One pallet sitting on the beam pair of a tier: bottom boards, stringers, deck boards. */
 function Pallet({ y }: { y: number }) {
+  const { width, depth, board, stringer, deckBoards, bottomBoards } = PALLET;
+  const boardWidth = (width / deckBoards) * 0.86;
+  const stringerZ = [-depth / 2 + stringer.width, 0, depth / 2 - stringer.width];
+  const deckY = board + stringer.height + board / 2;
+  const bottomZ = [-depth / 2 + 0.05, 0, depth / 2 - 0.05].slice(0, bottomBoards);
+
   return (
     <group position={[RACK.x, y, RACK.z]}>
-      <mesh position={[0, PALLET.board / 2, 0]} castShadow receiveShadow material={MATERIALS.wood}>
-        <boxGeometry args={[PALLET.width, PALLET.board, PALLET.depth]} />
-      </mesh>
-      <mesh position={[0, PALLET.board + PALLET.top / 2, 0]} material={MATERIALS.woodEdge}>
-        <boxGeometry args={[PALLET.width, PALLET.top, PALLET.depth]} />
-      </mesh>
+      {bottomZ.map((z) => (
+        <mesh key={`b-${z}`} position={[0, board / 2, z]} material={MATERIALS.woodEdge}>
+          <boxGeometry args={[width, board, 0.07]} />
+        </mesh>
+      ))}
+      {stringerZ.map((z) => (
+        <mesh key={`s-${z}`} position={[0, board + stringer.height / 2, z]} castShadow material={MATERIALS.wood}>
+          <boxGeometry args={[width, stringer.height, stringer.width]} />
+        </mesh>
+      ))}
+      {Array.from({ length: deckBoards }).map((_, index) => (
+        <mesh
+          key={`d-${index}`}
+          position={[-width / 2 + (width / deckBoards) * (index + 0.5), deckY, 0]}
+          castShadow
+          material={MATERIALS.wood}
+        >
+          <boxGeometry args={[boardWidth, board, depth]} />
+        </mesh>
+      ))}
     </group>
   );
 }

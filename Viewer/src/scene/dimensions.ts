@@ -14,7 +14,14 @@ export const RACK = {
 
 export const TIERS = [0.55, 1.17, 1.79];
 
-export const PALLET = { width: 0.66, depth: 0.54, board: 0.07, top: 0.03 };
+export const PALLET = {
+  width: 0.66,
+  depth: 0.54,
+  board: 0.022,
+  stringer: { height: 0.09, width: 0.05 },
+  deckBoards: 5,
+  bottomBoards: 3,
+};
 
 export const ARM = {
   x: 1.2,
