@@ -1,5 +1,6 @@
 import { MATERIALS } from './materials';
-import { PALLET, RACK, TIERS } from './dimensions';
+import { PALLET, RACK } from './dimensions';
+import type { PalletEntity, RackEntity } from './world';
 
 type Point = [number, number];
 
@@ -20,7 +21,7 @@ function Strut({ x, z, from, to, size }: { x: number; z: number; from: Point; to
 }
 
 /** One pallet sitting on the beam pair of a tier. */
-function Pallet({ y, z }: { y: number; z: number }) {
+function Pallet({ pallet }: { pallet: PalletEntity }) {
   const { width, depth, board, stringer, deckBoards, bottomBoards } = PALLET;
   const boardWidth = (width / deckBoards) * 0.86;
   const stringerZ = [-depth / 2 + stringer.width, 0, depth / 2 - stringer.width];
@@ -28,7 +29,7 @@ function Pallet({ y, z }: { y: number; z: number }) {
   const bottomZ = [-depth / 2 + 0.05, 0, depth / 2 - 0.05].slice(0, bottomBoards);
 
   return (
-    <group position={[RACK.x, y, z]}>
+    <group position={[RACK.x, pallet.y, 0]}>
       {bottomZ.map((offset) => (
         <mesh key={`b-${offset}`} position={[0, board / 2, offset]} material={MATERIALS.woodEdge}>
           <boxGeometry args={[width, board, 0.07]} />
@@ -54,13 +55,13 @@ function Pallet({ y, z }: { y: number; z: number }) {
 }
 
 /** Pallet rack: braced upright frames, beam pairs, shelf surfaces and pallets. */
-export function Rack({ z }: { z: number }) {
+export function Rack({ rack }: { rack: RackEntity }) {
   const sides = [RACK.x - RACK.half, RACK.x + RACK.half];
   const back = -RACK.depth;
   const front = RACK.depth;
 
   return (
-    <group position={[0, 0, z]}>
+    <group position={[0, 0, rack.z]}>
       {sides.map((x) => (
         <group key={x}>
           {[back, front].map((offset) => (
@@ -88,22 +89,22 @@ export function Rack({ z }: { z: number }) {
         </group>
       ))}
 
-      {TIERS.map((y) => (
-        <group key={y}>
+      {rack.pallets.map((pallet) => (
+        <group key={pallet.id}>
           {[back, front].map((offset) => (
             <mesh
               key={offset}
-              position={[RACK.x, y - RACK.beam.height / 2, offset]}
+              position={[RACK.x, pallet.y - RACK.beam.height / 2, offset]}
               castShadow
               material={MATERIALS.rackFrame}
             >
               <boxGeometry args={[RACK.half * 2 + 0.12, RACK.beam.height, RACK.beam.flange]} />
             </mesh>
           ))}
-          <mesh position={[RACK.x, y + RACK.shelf / 2, 0]} castShadow receiveShadow material={MATERIALS.rackShelf}>
+          <mesh position={[RACK.x, pallet.y + RACK.shelf / 2, 0]} castShadow receiveShadow material={MATERIALS.rackShelf}>
             <boxGeometry args={[RACK.half * 2, RACK.shelf, RACK.depth * 2]} />
           </mesh>
-          <Pallet y={y + RACK.shelf} z={0} />
+          <Pallet pallet={{ ...pallet, y: pallet.y + RACK.shelf }} />
         </group>
       ))}
     </group>

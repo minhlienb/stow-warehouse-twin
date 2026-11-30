@@ -12,6 +12,7 @@ export const STATUS_STYLE: Record<BotStatus, { color: number; opacity: number }>
 };
 
 export interface MobileBotOptions {
+  entityId: string;
   name?: string;
   status?: BotStatus;
   maxAnisotropy?: number;
@@ -20,6 +21,7 @@ export interface MobileBotOptions {
 
 /** Low mobile warehouse robot: merged body, status light and a rear name plate. */
 export class MobileBot extends THREE.Group {
+  readonly entityId: string;
   private readonly bodyMat = new THREE.MeshLambertMaterial({ vertexColors: true });
   private readonly ledMat = new THREE.MeshBasicMaterial({ color: STATUS_STYLE.normal.color });
   private readonly plateMat: THREE.MeshBasicMaterial;
@@ -31,6 +33,7 @@ export class MobileBot extends THREE.Group {
   constructor(opts: MobileBotOptions) {
     super();
 
+    this.entityId = opts.entityId;
     const { merged, led, plate } = createBotGeometries(opts.dims);
     this.geometries.push(merged, led, plate);
 

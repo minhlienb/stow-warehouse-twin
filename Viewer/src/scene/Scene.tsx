@@ -1,4 +1,4 @@
-import { RACK_Z } from './dimensions';
+import { BOTS, RACKS } from './world';
 import { MATERIALS } from './materials';
 import { Bot } from './Bot';
 import { Rack } from './Rack';
@@ -23,10 +23,12 @@ export function Scene({ shadows }: { shadows: boolean }) {
         <planeGeometry args={[20, 20]} />
       </mesh>
 
-      {RACK_Z.map((z) => (
-        <Rack key={z} z={z} />
+      {RACKS.map((rack) => (
+        <Rack key={rack.id} rack={rack} />
       ))}
-      <Bot />
+      {BOTS.map((bot) => (
+        <Bot key={bot.id} bot={bot} />
+      ))}
     </>
   );
 }
