@@ -1,10 +1,9 @@
-import { DECK } from './dimensions';
+import { RACK_Z } from './dimensions';
 import { MATERIALS } from './materials';
-import { Arm } from './Arm';
+import { Bot } from './Bot';
 import { Rack } from './Rack';
-import { Robot } from './Robot';
 
-/** World: lights, ground, deck and the three static entities. */
+/** World: lights, ground, two storage racks facing each other and the aisle between them. */
 export function Scene({ shadows }: { shadows: boolean }) {
   return (
     <>
@@ -24,13 +23,10 @@ export function Scene({ shadows }: { shadows: boolean }) {
         <planeGeometry args={[20, 20]} />
       </mesh>
 
-      <mesh position={[DECK.x, DECK.height / 2, DECK.z]} receiveShadow material={MATERIALS.deck}>
-        <boxGeometry args={[DECK.width, DECK.height, DECK.depth]} />
-      </mesh>
-
-      <Rack />
-      <Arm />
-      <Robot />
+      {RACK_Z.map((z) => (
+        <Rack key={z} z={z} />
+      ))}
+      <Bot />
     </>
   );
 }

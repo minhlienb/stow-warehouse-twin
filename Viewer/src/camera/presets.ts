@@ -14,20 +14,20 @@ export const VIEWS: Record<View, Preset> = {
   overview: {
     label: 'Overview',
     ortho: false,
-    position: [4.2, 3.4, 5.2],
-    target: [0.2, 0.9, -0.2],
+    position: [-3.6, 2.6, 1.9],
+    target: [1.4, 0.55, 0],
   },
   top: {
     label: 'Top (ortho)',
     ortho: true,
-    position: [0, 8, -0.08],
-    target: [0, 0, -0.08],
+    position: [1.2, 8, 0],
+    target: [1.2, 0, 0],
   },
   deck: {
     label: 'Deck',
     ortho: false,
-    position: [3.6, 1.4, 3.5],
-    target: [0.3, 0.75, -0.55],
+    position: [-2, 1.4, 0.9],
+    target: [2, 0.35, -0.1],
   },
 };
 
