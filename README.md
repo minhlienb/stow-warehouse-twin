@@ -9,7 +9,7 @@ Captured 2026-12-01 from the dev server (`http://localhost:5179`), Symbotic-styl
 
 | Overview | Top (ortho) | Aisle (SymBot view) |
 |---|---|---|
-| ![Overview](public/screenshots/overview.webp) | ![Top](public/screenshots/top.webp) | ![Aisle](public/screenshots/aisle.webp) |
+| ![Overview](Viewer/public/screenshots/overview.webp) | ![Top](Viewer/public/screenshots/top.webp) | ![Aisle](Viewer/public/screenshots/aisle.webp) |
 
 ## Current state
 
