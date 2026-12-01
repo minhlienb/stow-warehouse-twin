@@ -60,6 +60,7 @@ export interface BotEntity {
   y: number;
   z: number;
   yaw: number;
+  lift: number;
   carrying: boolean;
 }
 
@@ -126,12 +127,13 @@ export const LIFTS: LiftEntity[] = [1, 3, 5].map((aisleIndex, i) => ({
 }));
 
 /** Shared fleet — robots belong to the structure, not to any one aisle. */
+// lift 0/0.52/1 line up the carriage with tier surfaces (TIER_Y + SLAB_T).
 export const BOTS: BotEntity[] = [
-  { id: 'sym-01', name: 'SYM 01', x: aisleX(2), y: levelY(0), z: columnZ(4), yaw: 0, carrying: true },
-  { id: 'sym-02', name: 'SYM 02', x: aisleX(5), y: levelY(0), z: columnZ(11), yaw: Math.PI, carrying: false },
-  { id: 'sym-03', name: 'SYM 03', x: aisleX(4), y: levelY(1), z: columnZ(10), yaw: 0, carrying: true },
-  { id: 'sym-04', name: 'SYM 04', x: aisleX(1), y: levelY(0), z: DECK_CENTER_Z, yaw: Math.PI / 2, carrying: false },
-  { id: 'sym-05', name: 'SYM 05', x: aisleX(6), y: levelY(2), z: columnZ(6), yaw: Math.PI, carrying: false },
+  { id: 'sym-01', name: 'SYM 01', x: aisleX(2), y: levelY(0), z: columnZ(4), yaw: 0, lift: 0.52, carrying: true },
+  { id: 'sym-02', name: 'SYM 02', x: aisleX(5), y: levelY(0), z: columnZ(11), yaw: Math.PI, lift: 0, carrying: false },
+  { id: 'sym-03', name: 'SYM 03', x: aisleX(4), y: levelY(1), z: columnZ(10), yaw: 0, lift: 0.52, carrying: true },
+  { id: 'sym-04', name: 'SYM 04', x: aisleX(1), y: levelY(0), z: DECK_CENTER_Z, yaw: Math.PI / 2, lift: 0, carrying: false },
+  { id: 'sym-05', name: 'SYM 05', x: aisleX(6), y: levelY(2), z: columnZ(6), yaw: Math.PI, lift: 1, carrying: false },
 ];
 
 export interface PortEntity {

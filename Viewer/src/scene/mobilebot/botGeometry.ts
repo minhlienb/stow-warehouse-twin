@@ -44,38 +44,50 @@ function mergeColored(parts: readonly Part[]): THREE.BufferGeometry {
   return out;
 }
 
-/** Builds the three bot geometries: merged body, status light and name plate. */
+/**
+ * Builds the static chassis (merged, coloured), the two parts that must move or
+ * toggle independently — carriage plate and carton — plus led and name plate.
+ */
 export function createBotGeometries(dims: BotDims) {
-  const { body, topPlate, wheel, rail, post, head, led, plate } = dims;
+  const { body, wheel, mast, carriage, carton, led, plate } = dims;
   const sources: THREE.BufferGeometry[] = [];
   const track = <T extends THREE.BufferGeometry>(g: T): T => {
     sources.push(g);
     return g;
   };
-  const frontWheel = track(
+  const wheelGeo = track(
     new THREE.CylinderGeometry(wheel.front.radius, wheel.front.radius, wheel.front.thickness, 24).rotateX(Math.PI / 2),
   );
-  const rearWheel = track(
-    new THREE.CylinderGeometry(wheel.rear.radius, wheel.rear.radius, wheel.rear.thickness, 24).rotateX(Math.PI / 2),
-  );
-  const railGeo = track(new THREE.BoxGeometry(rail.length, rail.height, rail.width));
+  const postGeo = track(new THREE.BoxGeometry(mast.post, mast.height, mast.post));
 
   const merged = mergeColored([
-    { geo: track(new THREE.BoxGeometry(body.length, body.height, body.width)), x: 0, y: 0.17, z: 0, color: WHITE },
-    { geo: track(new THREE.BoxGeometry(topPlate.length, topPlate.height, topPlate.width)), x: 0, y: topPlate.y, z: 0, color: DARK },
-    { geo: frontWheel, x: wheel.front.x, y: wheel.front.radius, z: -wheel.front.z, color: DARK },
-    { geo: frontWheel, x: wheel.front.x, y: wheel.front.radius, z: wheel.front.z, color: DARK },
-    { geo: rearWheel, x: -wheel.rear.x, y: wheel.rear.radius, z: -wheel.rear.z, color: DARK },
-    { geo: rearWheel, x: -wheel.rear.x, y: wheel.rear.radius, z: wheel.rear.z, color: DARK },
-    { geo: railGeo, x: rail.x, y: rail.y, z: -rail.z, color: GREY },
-    { geo: railGeo, x: rail.x, y: rail.y, z: rail.z, color: GREY },
-    { geo: track(new THREE.BoxGeometry(post.size, post.height, post.size)), x: post.x, y: post.y, z: 0, color: DARK },
-    { geo: track(new THREE.BoxGeometry(head.width, head.height, head.depth)), x: head.x, y: head.y, z: 0, color: DARK },
+    {
+      geo: track(new THREE.BoxGeometry(body.length, body.height, body.width)),
+      x: 0,
+      y: wheel.front.radius + 0.02 + body.height / 2,
+      z: 0,
+      color: WHITE,
+    },
+    { geo: wheelGeo, x: wheel.front.x, y: wheel.front.radius, z: -wheel.front.z, color: DARK },
+    { geo: wheelGeo, x: wheel.front.x, y: wheel.front.radius, z: wheel.front.z, color: DARK },
+    { geo: wheelGeo, x: -wheel.rear.x, y: wheel.rear.radius, z: -wheel.rear.z, color: DARK },
+    { geo: wheelGeo, x: -wheel.rear.x, y: wheel.rear.radius, z: wheel.rear.z, color: DARK },
+    { geo: postGeo, x: mast.x, y: mast.height / 2, z: -mast.spread / 2, color: GREY },
+    { geo: postGeo, x: mast.x, y: mast.height / 2, z: mast.spread / 2, color: GREY },
+    {
+      geo: track(new THREE.BoxGeometry(mast.post, mast.bar, mast.spread + mast.post)),
+      x: mast.x,
+      y: mast.height - mast.bar / 2,
+      z: 0,
+      color: GREY,
+    },
   ]);
   sources.forEach((g) => g.dispose());
 
   return {
     merged,
+    carriage: new THREE.BoxGeometry(carriage.depth, carriage.height, carriage.width),
+    carton: new THREE.BoxGeometry(carton.depth, carton.height, carton.width),
     led: new THREE.BoxGeometry(led.width, led.height, led.depth),
     plate: new THREE.PlaneGeometry(plate.width, plate.height),
   };
