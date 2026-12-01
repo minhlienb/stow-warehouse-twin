@@ -16,6 +16,8 @@ export const CASE_GAP = 0.01;
 export const CELL_PITCH = CASE_SIZE.d + CASE_GAP;
 export const COLUMNS = Math.floor(AISLE_LEN / CELL_PITCH);
 
+/** Shelf slab thickness; resting items sit at TIER_Y + SLAB_T. */
+export const SLAB_T = 0.05;
 /** Shelf surface heights within a level, relative to the level floor. */
 export const TIER_Y = [0.06, 0.78, 1.5];
 

@@ -8,6 +8,7 @@ import {
   LANE_W,
   LEVEL_COUNT,
   LEVEL_H,
+  SLAB_T,
   SURFACE_LIFT,
   TIER_Y,
   X0,
@@ -99,7 +100,7 @@ export const CASES: CaseEntity[] = (() => {
             cases.push({
               id: `${aisle.id}:${level.id}:${side === -1 ? 'W' : 'E'}:T${tier + 1}:c${column + 1}`,
               x: aisle.x + side * (LANE_W / 2 + CASE_INSET + CASE_SIZE.w / 2),
-              y: level.y + TIER_Y[tier] + h / 2 + SURFACE_LIFT,
+              y: level.y + TIER_Y[tier] + SLAB_T + h / 2 + SURFACE_LIFT,
               z: columnZ(column),
               h,
               widthScale: 0.92 + rng() * 0.08,
