@@ -1,8 +1,3 @@
-# Stow — build log
-
-All times VNT (UTC+07:00). Static viewer, one scene, three camera presets.
-
-
 ## Screenshots
 
 Captured 2026-12-01 from the dev server (`http://localhost:5179`), Symbotic-style layout: 3 levels × 8 robot aisles × transfer decks, bank of 3 lifts, inbound/outbound ports, 5-bot shared fleet, ~1.7k cases instanced.
