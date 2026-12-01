@@ -1,8 +1,8 @@
-# Stow — SPEC v0.1
+# Stow — SPEC v0.1.0 preview
 
-Status: approved scope, from the v0.1 checklist (2026-11-27). Everything not listed under "In scope" is out of scope for v0.1. Lines under "Open" are not decisions — they are questions that block the code that depends on them.
+Status: preview — not approved yet. Everything not listed under "In scope" is out of scope for this preview. Lines under "Open" are not decisions — they are questions that block the code that depends on them.
 
-## In scope (approved items)
+## In scope (proposed items)
 
 | ID | Item |
 |---|---|

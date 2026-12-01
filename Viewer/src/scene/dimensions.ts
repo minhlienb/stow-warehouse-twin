@@ -1,32 +1,49 @@
-export const RACK = {
-  x: 1.2,
-  half: 1.12,
-  depth: 0.32,
-  postHeight: 2.04,
-  post: 0.07,
-  beam: { height: 0.11, flange: 0.05 },
-  shelf: 0.025,
-  brace: 0.03,
-  braceLevels: [0.2, 0.75, 1.3, 1.9],
-};
+/** Storage grid modelled on the Symbotic structure: levels, transfer deck, robot aisles, lifts. */
 
-/** Rack centres: aisle = bot width plus 5 cm clearance per side. */
-export const RACK_Z = [-(RACK.depth + 0.37), RACK.depth + 0.37];
+export const LEVEL_COUNT = 3;
+export const LEVEL_H = 2.6;
 
-export const TIERS = [0.55, 1.17, 1.79];
+/** Robot aisles run along z; the transfer deck spans x in front of them. */
+export const AISLE_COUNT = 8;
+export const LANE_W = 1.0;
+export const SHELF_DEPTH = 0.62;
+export const AISLE_PITCH = SHELF_DEPTH * 2 + LANE_W;
+export const AISLE_LEN = 10;
 
-export const PALLET = {
-  width: 0.66,
-  depth: 0.54,
-  board: 0.022,
-  stringer: { height: 0.09, width: 0.05 },
-  deckBoards: 5,
-  bottomBoards: 3,
-};
+/** Native cases, stored 10 mm apart with no trays. */
+export const CASE_SIZE = { w: 0.45, d: 0.55, h: 0.3 };
+export const CASE_GAP = 0.01;
+export const CELL_PITCH = CASE_SIZE.d + CASE_GAP;
+export const COLUMNS = Math.floor(AISLE_LEN / CELL_PITCH);
 
-export const BOT = {
-  x: RACK.x,
-  z: 0,
-  length: RACK.half * 2 * 0.8,
-  width: RACK.depth * 2,
-};
+/** Shelf surface heights within a level, relative to the level floor. */
+export const TIER_Y = [0.06, 0.78, 1.5];
+
+/** Horizontal gap between the lane edge and a stored case. */
+export const CASE_INSET = 0.02;
+/** Keeps resting objects just above the surface they sit on. */
+export const SURFACE_LIFT = 0.01;
+
+export const DECK_DEPTH = 2.6;
+export const DECK_Z0 = -DECK_DEPTH;
+export const DECK_CENTER_Z = DECK_Z0 / 2;
+
+export const STRUCT_W = AISLE_COUNT * AISLE_PITCH;
+export const X0 = -STRUCT_W / 2;
+
+const COLUMN_OFFSET = (AISLE_LEN - COLUMNS * CELL_PITCH) / 2 + CELL_PITCH / 2;
+
+/** Centre x of the lane of aisle index i. */
+export function aisleX(i: number): number {
+  return X0 + AISLE_PITCH * (i + 0.5);
+}
+
+/** Floor y of level index l. */
+export function levelY(l: number): number {
+  return LEVEL_H * l;
+}
+
+/** Centre z of cell column c along an aisle. */
+export function columnZ(c: number): number {
+  return COLUMN_OFFSET + c * CELL_PITCH;
+}

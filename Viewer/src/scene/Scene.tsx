@@ -1,34 +1,36 @@
-import { BOTS, RACKS } from './world';
 import { MATERIALS } from './materials';
-import { Bot } from './Bot';
-import { Rack } from './Rack';
+import { BOTS } from './world';
+import { Aisles } from './Aisles';
+import { Cases } from './Cases';
+import { Decks, Lifts, Ports } from './Structure';
+import { SymBots } from './SymBots';
 
-/** World: lights, ground, two storage racks facing each other and the aisle between them. */
+/** World: a Symbotic-style structure — levels, transfer decks, robot aisles, lifts, shared fleet. */
 export function Scene({ shadows }: { shadows: boolean }) {
   return (
     <>
-      <hemisphereLight args={['#ffffff', '#9aa3ad', 1.1]} />
+      <hemisphereLight args={['#ffffff', '#8d97a1', 1.05]} />
       <directionalLight
-        position={[4, 6, 3]}
-        intensity={1.8}
+        position={[16, 22, 8]}
+        intensity={1.7}
         castShadow={shadows}
-        shadow-mapSize={[1024, 1024]}
-        shadow-camera-left={-4}
-        shadow-camera-right={4}
-        shadow-camera-top={4}
-        shadow-camera-bottom={-4}
+        shadow-mapSize={[2048, 2048]}
+        shadow-camera-left={-14}
+        shadow-camera-right={14}
+        shadow-camera-top={14}
+        shadow-camera-bottom={-10}
       />
 
-      <mesh rotation={[-Math.PI / 2, 0, 0]} receiveShadow material={MATERIALS.ground}>
-        <planeGeometry args={[20, 20]} />
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.13, 2]} receiveShadow material={MATERIALS.ground}>
+        <planeGeometry args={[60, 60]} />
       </mesh>
 
-      {RACKS.map((rack) => (
-        <Rack key={rack.id} rack={rack} />
-      ))}
-      {BOTS.map((bot) => (
-        <Bot key={bot.id} bot={bot} />
-      ))}
+      <Decks />
+      <Aisles />
+      <Cases />
+      <Lifts />
+      <Ports />
+      <SymBots bots={BOTS} />
     </>
   );
 }

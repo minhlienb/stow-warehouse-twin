@@ -18,6 +18,13 @@ All times VNT (UTC+07:00). Static viewer, one scene, three camera presets.
 | 18:22 | Commit `3362495`: rack rebuilt with braced upright frames (posts, horizontal and diagonal lacing) plus a beam pair per tier |
 | 18:24 | Commit `4efb351`: pallets built from deck boards, stringers and bottom boards instead of a solid slab |
 | 18:27 | Commit `8bd2e51`: beam colour matched to the uprights; full-width shelf surface resting on the beam pair; pallets sit on that surface |
+## Screenshots
+
+Captured 2026-12-01 from the dev server (`http://localhost:5179`), Symbotic-style layout: 3 levels × 8 robot aisles × transfer decks, bank of 3 lifts, inbound/outbound ports, 5-bot shared fleet, ~1.7k cases instanced.
+
+| Overview | Top (ortho) | Aisle (SymBot view) |
+|---|---|---|
+| ![Overview](public/screenshots/overview.webp) | ![Top](public/screenshots/top.webp) | ![Aisle](public/screenshots/aisle.webp) |
 
 ## Current state
 
